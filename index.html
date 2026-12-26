@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="am" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mekonen.eeu.Tech | የኢትዮጵያ ኤሌክትሪክ አገልግሎት (EEU) የሥራ ሂደቶችና የመኮንን ዱበ አዴቦ መድረክ</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Ccircle cx='50' cy='50' r='45'/%3E%3C/clipPath%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='49' fill='%23FFFFFF'/%3E%3Cg clip-path='url(%23c)'%3E%3Cpolygon points='0,0 100,0 100,21 0,37.5' fill='%23EB891B'/%3E%3Cpolygon points='0,40.5 100,24 100,100 0,100' fill='%23139445'/%3E%3Cline x1='0' y1='57' x2='100' y2='40.5' stroke='%23FFFFFF' stroke-width='2.1'/%3E%3Cline x1='0' y1='74.5' x2='100' y2='58' stroke='%23FFFFFF' stroke-width='2.1'/%3E%3Crect x='45.2' y='17.5' width='9.6' height='82' rx='4.8' fill='%23FFFFFF'/%3E%3C/g%3E%3C/svg%3E" />
+  <!-- Google Fonts: Noto Sans Ethiopic & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#050C1A',
+              900: '#0A162E',
+              800: '#102246',
+              700: '#183263',
+              600: '#234585',
+            },
+            amberx: {
+              400: '#FBBF24',
+              500: '#F59E0B',
+              600: '#D97706',
+            },
+            energy: {
+              400: '#34D399',
+              500: '#10B981',
+              600: '#059669',
+            },
+            cyanx: {
+              400: '#38BDF8',
+              500: '#0EA5E9',
+              600: '#0284C7',
+            }
+          },
+          fontFamily: {
+            ethiopic: ['"Noto Sans Ethiopic"', '"Inter"', 'sans-serif'],
+            inter: ['"Inter"', '"Noto Sans Ethiopic"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Noto Sans Ethiopic', 'Inter', sans-serif;
+    }
+    .font-en {
+      font-family: 'Inter', 'Noto Sans Ethiopic', sans-serif;
+    }
+    /* Subtle electric grid background */
+    .hero-grid {
+      background-image:
+        linear-gradient(to right, rgba(245, 158, 11, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(16, 185, 129, 0.08) 1px, transparent 1px);
+      background-size: 42px 42px;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0A162E; }
+    ::-webkit-scrollbar-thumb { background: #F59E0B; border-radius: 9999px; }
+    /* Accordion animations */
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.3s ease;
+      opacity: 0;
+    }
+    .accordion-item.open .accordion-content {
+      max-height: 2200px;
+      opacity: 1;
+    }
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Selected language card glow */
+    .lang-card.selected {
+      border-color: #F59E0B;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35), 0 12px 28px -8px rgba(245, 158, 11, 0.35);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-navy-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-amberx-500/30 selection:text-navy-950 dark:selection:text-white">
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-amberx-500 via-amberx-400 to-energy-400 z-[60] w-0 transition-all duration-100"></div>
+
+  <!-- Sticky Header Navigation -->
+  <header class="sticky top-0 z-50 bg-white/90 dark:bg-navy-900/90 backdrop-blur-md border-b border-slate-200 dark:border-navy-700/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20 gap-3">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-2.5 group shrink-0">
+          <div class="eeu-brand-logo-slot w-11 h-11 rounded-xl bg-white dark:bg-navy-950 border border-slate-200 dark:border-navy-700 flex items-center justify-center shadow-md p-0.5 overflow-hidden group-hover:scale-105 transition-transform" data-slot="header" aria-label="የኢትዮጵያ ኤሌክትሪክ አገልግሎት አርማ"></div>
+          <div class="leading-tight">
+            <span class="font-en font-extrabold text-base md:text-lg tracking-tight text-navy-900 dark:text-white block">mekonen.<span class="text-amberx-500">eeu</span>.Tech</span>
+            <span class="text-[11px] text-slate-500 dark:text-slate-400 block">መኮንን ዱበ አዴቦ • <span class="font-en font-semibold text-energy-600 dark:text-energy-400">Employee</span></span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden xl:flex items-center gap-1" aria-label="ዋና ማውጫ">
+          <a href="#home" class="px-3 py-2 rounded-lg text-sm font-semibold hover:text-amberx-600 dark:hover:text-amberx-400 transition-colors">መነሻ</a>
+          <a href="#about-eeu" class="px-3 py-2 rounded-lg text-sm font-semibold hover:text-amberx-600 dark:hover:text-amberx-400 transition-colors">ስለ EEU</a>
+          <a href="#workflows" class="px-3 py-2 rounded-lg text-sm font-semibold hover:text-amberx-600 dark:hover:text-amberx-400 transition-colors">የሥራ ሂደቶች</a>
+          <a href="#tracker" class="px-3 py-2 rounded-lg text-sm font-semibold hover:text-amberx-600 dark:hover:text-amberx-400 transition-colors">ዝግጁነት መከታተያ</a>
+          <a href="#calculator" class="px-3 py-2 rounded-lg text-sm font-semibold hover:text-amberx-600 dark:hover:text-amberx-400 transition-colors">የፍጆታ መገመቻ</a>
+          <a href="#about-me" class="px-3 py-2 rounded-lg text-sm font-semibold hover:text-amberx-600 dark:hover:text-amberx-400 transition-colors">ስለ እኔ</a>
+          <a href="#faq" class="px-3 py-2 rounded-lg text-sm font-semibold hover:text-amberx-600 dark:hover:text-amberx-400 transition-colors">ጥያቄዎች</a>
+          <a href="#contact" class="px-3 py-2 rounded-lg text-sm font-semibold bg-amberx-500 text-navy-950 hover:bg-amberx-400 transition-colors ml-1">ግንኙነት</a>
+        </nav>
+
+        <!-- Actions: Theme Toggle & Mobile Menu -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="theme-toggle" type="button" aria-label="የገጽታ ቀለም ቀይር" class="p-2.5 rounded-xl bg-slate-100 dark:bg-navy-800 text-navy-900 dark:text-amberx-400 hover:bg-slate-200 dark:hover:bg-navy-700 transition-colors">
+            <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+            </svg>
+            <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+            </svg>
+          </button>
+
+          <button id="mobile-menu-btn" type="button" aria-label="ማውጫ ክፈት" class="xl:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-navy-800 text-navy-900 dark:text-white hover:bg-slate-200 dark:hover:bg-navy-700 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Responsive Mobile Menu Drawer -->
+    <div id="mobile-menu" class="hidden xl:hidden border-t border-slate-200 dark:border-navy-700 bg-white dark:bg-navy-900 shadow-lg">
+      <div class="px-4 py-4 grid grid-cols-2 gap-2">
+        <a href="#home" class="mobile-link px-3 py-2.5 rounded-xl text-sm font-semibold bg-slate-50 dark:bg-navy-800 hover:text-amberx-500">መነሻ</a>
+        <a href="#about-eeu" class="mobile-link px-3 py-2.5 rounded-xl text-sm font-semibold bg-slate-50 dark:bg-navy-800 hover:text-amberx-500">ስለ EEU</a>
+        <a href="#workflows" class="mobile-link px-3 py-2.5 rounded-xl text-sm font-semibold bg-slate-50 dark:bg-navy-800 hover:text-amberx-500">የሥራ ሂደቶች</a>
+        <a href="#tracker" class="mobile-link px-3 py-2.5 rounded-xl text-sm font-semibold bg-slate-50 dark:bg-navy-800 hover:text-amberx-500">ዝግጁነት መከታተያ</a>
+        <a href="#calculator" class="mobile-link px-3 py-2.5 rounded-xl text-sm font-semibold bg-slate-50 dark:bg-navy-800 hover:text-amberx-500">የፍጆታ መገመቻ</a>
+        <a href="#about-me" class="mobile-link px-3 py-2.5 rounded-xl text-sm font-semibold bg-slate-50 dark:bg-navy-800 hover:text-amberx-500">ስለ እኔ</a>
+        <a href="#faq" class="mobile-link px-3 py-2.5 rounded-xl text-sm font-semibold bg-slate-50 dark:bg-navy-800 hover:text-amberx-500">ጥያቄዎች</a>
+        <a href="#contact" class="mobile-link px-3 py-2.5 rounded-xl text-sm font-bold bg-amberx-500 text-navy-950 text-center">ግንኙነት</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. HERO SECTION -->
+  <section id="home" class="relative overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white pt-14 pb-20 lg:pt-24 lg:pb-28">
+    <div class="hero-grid absolute inset-0 opacity-70 pointer-events-none"></div>
+    <div class="absolute -top-28 -right-28 w-96 h-96 bg-amberx-500/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-28 -left-28 w-96 h-96 bg-energy-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Hero Left/Main Copy -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-navy-800/90 border border-amberx-500/40 text-amberx-400 text-xs sm:text-sm font-semibold shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-energy-400 animate-pulse"></span>
+            <span>መኮንን ዱበ አዴቦ • <span class="font-en font-bold text-white">Employee</span></span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight text-white">
+            የኢትዮጵያ ኤሌክትሪክ አገልግሎት (<span class="font-en text-amberx-400">EEU</span>) የሥራ ሂደቶች የተሟላ መመሪያ
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            እንኳን ወደ <strong class="text-white font-en">mekonen.eeu.Tech</strong> በደህና መጡ። ይህ መድረክ የEEU ቁልፍ የሥራ ሂደቶችን፣ የዝግጁነት መከታተያን፣ የቤት ውስጥ የ<span class="font-en">kWh</span> ፍጆታ መገመቻን እና የደህንነት ምክሮችን በግልጽ አማርኛ ያቀርባል።
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#workflows" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-amberx-500 to-amberx-400 text-navy-950 font-bold text-sm sm:text-base shadow-lg shadow-amberx-500/25 hover:brightness-110 transition-all text-center">
+              የሥራ ሂደቶችን ይመልከቱ
+            </a>
+            <a href="#about-me" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-navy-800/80 border border-slate-600/70 hover:border-energy-400 text-white font-semibold text-sm sm:text-base transition-all text-center">
+              ስለ እኔ
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Right Decorative Energy-Grid Highlight Card -->
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl bg-navy-800/60 border border-navy-700/90 backdrop-blur-md p-6 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between border-b border-navy-700 pb-4">
+              <div class="flex items-center gap-3">
+                <div class="eeu-brand-logo-slot w-12 h-12 rounded-2xl bg-white border border-slate-200/80 flex items-center justify-center shadow-md p-0.5 overflow-hidden shrink-0" data-slot="hero"></div>
+                <div>
+                  <div class="font-bold text-white text-sm">የኢትዮጵያ ኤሌክትሪክ አገልግሎት</div>
+                  <div class="text-xs text-slate-400 font-en">mekonen.eeu.Tech | EEU</div>
+                </div>
+              </div>
+              <button type="button" class="open-logo-modal-btn px-2.5 py-1.5 rounded-lg bg-navy-900/90 hover:bg-amberx-500 hover:text-navy-950 border border-navy-600 text-amberx-400 text-[11px] font-bold transition-colors shrink-0" title="የEEU አርማ ቀይር">
+                አርማ ቀይር
+              </button>
+            </div>
+
+            <!-- Inline SVG Power Grid Graphic -->
+            <div class="rounded-2xl bg-navy-950/70 border border-navy-700/80 p-4 flex items-center justify-center">
+              <svg viewBox="0 0 360 150" class="w-full h-32" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="የኤሌክትሪክ ኃይል ኔትወርክ ምስል">
+                <defs>
+                  <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#F59E0B"/>
+                    <stop offset="50%" stop-color="#10B981"/>
+                    <stop offset="100%" stop-color="#38BDF8"/>
+                  </linearGradient>
+                </defs>
+                <!-- Grid wave -->
+                <path d="M10 100 Q90 35 180 78 T350 48" fill="none" stroke="url(#lineGrad)" stroke-width="3" stroke-linecap="round"/>
+                <path d="M10 118 Q100 80 180 102 T350 85" fill="none" stroke="#1E437A" stroke-width="2" stroke-dasharray="5 5"/>
+                <!-- Pylon -->
+                <g stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                  <path d="M150 138 L180 28 L210 138"/>
+                  <path d="M135 60 L225 60"/>
+                  <path d="M142 88 L218 88"/>
+                  <path d="M162 88 L198 138"/>
+                  <path d="M198 88 L162 138"/>
+                </g>
+                <circle cx="180" cy="28" r="5" fill="#FBBF24"/>
+                <circle cx="135" cy="60" r="4" fill="#34D399"/>
+                <circle cx="225" cy="60" r="4" fill="#38BDF8"/>
+              </svg>
+            </div>
+
+            <!-- 3 Highlight Pills -->
+            <div class="grid grid-cols-3 gap-3 text-center">
+              <div class="p-3 rounded-2xl bg-navy-900/80 border border-navy-700">
+                <div class="text-xl font-extrabold text-amberx-400 font-en">6</div>
+                <div class="text-[11px] font-semibold text-slate-200 mt-0.5">ዋና የሥራ ሂደቶች</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-navy-900/80 border border-navy-700">
+                <div class="text-xl font-extrabold text-energy-400 font-en">5</div>
+                <div class="text-[11px] font-semibold text-slate-200 mt-0.5">ቋንቋዎች</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-navy-900/80 border border-navy-700">
+                <div class="text-xl font-extrabold text-cyanx-400 font-en">kWh</div>
+                <div class="text-[11px] font-semibold text-slate-200 mt-0.5">ፍጆታ መገመቻ</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ABOUT EEU OVERVIEW -->
+  <section id="about-eeu" class="py-16 lg:py-24 bg-white dark:bg-navy-900 border-b border-slate-200 dark:border-navy-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-wider text-amberx-600 dark:text-amberx-400 bg-amberx-500/10 px-3.5 py-1.5 rounded-full">አጠቃላይ እይታ</span>
+        <div class="mt-5 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div class="eeu-brand-logo-slot w-16 h-16 rounded-2xl bg-white border border-slate-200 dark:border-navy-700 shadow-lg p-1 flex items-center justify-center overflow-hidden shrink-0" data-slot="about"></div>
+          <div class="text-center sm:text-left">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 dark:text-white">ስለ የኢትዮጵያ ኤሌክትሪክ አገልግሎት (<span class="font-en">EEU</span>)</h2>
+            <button type="button" class="open-logo-modal-btn mt-1 text-xs font-bold text-[#008A3B] dark:text-emerald-400 hover:underline inline-flex items-center gap-1">
+              <span>ኦፊሴላዊ የEEU አርማ አስገባ / ቀይር</span>
+            </button>
+          </div>
+        </div>
+        <p class="text-slate-600 dark:text-slate-300 mt-4 leading-relaxed">
+          የኢትዮጵያ ኤሌክትሪክ አገልግሎት (<span class="font-en">Ethiopian Electric Utility</span>) በሀገር አቀፍ ደረጃ የኤሌክትሪክ ኃይልን ለመኖሪያ ቤቶች፣ ለንግድ ተቋማትና ለኢንዱስትሪዎች በማሰራጨት ቁልፍ የህዝብ አገልግሎት የሚሰጥ ተቋም ነው።
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-slate-50 dark:bg-navy-800/80 border border-slate-200 dark:border-navy-700 hover:-translate-y-1 hover:shadow-lg transition-all">
+          <div class="w-12 h-12 rounded-xl bg-amberx-500/15 text-amberx-600 dark:text-amberx-400 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-navy-900 dark:text-white">የኃይል ስርጭትና አገልግሎት</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">መካከለኛና ዝቅተኛ ቮልቴጅ መስመሮችንና ትራንስፎርመሮችን በመጠቀም አስተማማኝ የኤሌክትሪክ ኃይል ለደንበኞች ማቅረብና አዳዲስ መስመሮችን ማስፋፋት።</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-50 dark:bg-navy-800/80 border border-slate-200 dark:border-navy-700 hover:-translate-y-1 hover:shadow-lg transition-all">
+          <div class="w-12 h-12 rounded-xl bg-energy-500/15 text-energy-600 dark:text-energy-400 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-navy-900 dark:text-white">የደንበኞች ድጋፍና ጥገና</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">የብልሽት ጥቆማዎችን በመቀበል ፈጣን ጥገና ማከናወን፣ የቅድመ-ጥገና ፍተሻዎችን ማድረግ እና የደንበኞችን ጥያቄዎችና ቅሬታዎች በቅርንጫፍ ጽ/ቤቶች ማስተናገድ።</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-50 dark:bg-navy-800/80 border border-slate-200 dark:border-navy-700 hover:-translate-y-1 hover:shadow-lg transition-all">
+          <div class="w-12 h-12 rounded-xl bg-cyanx-500/15 text-cyanx-600 dark:text-cyanx-400 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h4m-4 4h6"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-navy-900 dark:text-white">ዘመናዊ ቆጣሪና ዲጂታል አሰራር</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">የቅድመ-ክፍያና የድህረ-ክፍያ ቆጣሪዎችን ማስተዳደር፣ ዲጂታል የመረጃ አያያዝን ማጠናከር እና ዘመናዊ የክፍያ አማራጮችን መደገፍ።</p>
+        </div>
+      </div>
+
+      <!-- Disclaimer Note -->
+      <div class="mt-8 p-4 sm:p-5 rounded-2xl bg-amberx-500/10 border border-amberx-500/30 flex items-start gap-3">
+        <svg class="w-5 h-5 text-amberx-600 dark:text-amberx-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg>
+        <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+          <strong class="text-navy-900 dark:text-white">ማሳሰቢያ፦</strong> ይህ ድረ-ገጽ (<span class="font-en font-semibold">mekonen.eeu.Tech</span>) የመረጃና የሥራ ሂደት መመሪያ እንጂ የኢትዮጵያ ኤሌክትሪክ አገልግሎት ይፋዊ ፖርታል አይደለም። ወቅታዊ ክፍያዎችንና ህጋዊ መመሪያዎችን በአቅራቢያዎ ካለው የEEU ቅርንጫፍ ጽ/ቤት ያረጋግጡ።
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SIX CORE EEU WORKFLOWS -->
+  <section id="workflows" class="py-16 lg:py-24 bg-slate-50 dark:bg-navy-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-energy-600 dark:text-energy-400 bg-energy-500/10 px-3.5 py-1.5 rounded-full">ዝርዝር መመሪያ</span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900 dark:text-white mt-4">6 ዋና የ<span class="font-en">EEU</span> የሥራ ሂደቶች</h2>
+        <p class="text-slate-600 dark:text-slate-300 mt-2">የሚፈልጉትን ሂደት በመፈለግ ወይም በምድብ በመለየት ደረጃ በደረጃ ማብራሪያውን ይመልከቱ።</p>
+      </div>
+
+      <!-- Search & Filter Bar -->
+      <div class="bg-white dark:bg-navy-900 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-navy-800 shadow-sm mb-8 space-y-4">
+        <div class="relative">
+          <svg class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input id="workflow-search" type="text" placeholder="የሥራ ሂደት ይፈልጉ (ለምሳሌ፦ ቆጣሪ፣ ብልሽት፣ ዝውውር፣ ዲጂታል)..." class="w-full pl-12 pr-4 py-3 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-navy-700 text-sm focus:outline-none focus:ring-2 focus:ring-amberx-500 text-navy-900 dark:text-white placeholder:text-slate-400" />
+        </div>
+        <div class="flex flex-wrap gap-2" id="workflow-filters">
+          <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-white dark:bg-amberx-500 dark:text-navy-950 transition-all">ሁሉም</button>
+          <button type="button" data-filter="new" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-300 hover:bg-amberx-500/20 transition-all">አዲስ አገልግሎት</button>
+          <button type="button" data-filter="safety" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-300 hover:bg-amberx-500/20 transition-all">ጥገናና ደህንነት</button>
+          <button type="button" data-filter="billing" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-300 hover:bg-amberx-500/20 transition-all">ቆጣሪና ክፍያ</button>
+          <button type="button" data-filter="digital" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-300 hover:bg-amberx-500/20 transition-all">ዲጂታል አሰራር</button>
+        </div>
+      </div>
+
+      <div class="space-y-4" id="workflow-list">
+        <!-- Workflow 1 -->
+        <article class="workflow-card accordion-item open bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-navy-800 shadow-sm overflow-hidden" data-category="new">
+          <button type="button" class="accordion-trigger w-full px-5 sm:px-7 py-5 flex items-center justify-between gap-4 text-left hover:bg-slate-50/70 dark:hover:bg-navy-800/50 transition-colors">
+            <div class="flex items-center gap-4">
+              <div class="w-11 h-11 rounded-xl bg-amberx-500 text-navy-950 font-extrabold font-en flex items-center justify-center shrink-0">01</div>
+              <div>
+                <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amberx-500/15 text-amberx-600 dark:text-amberx-400 mb-1">አዲስ አገልግሎት</span>
+                <h3 class="text-base sm:text-xl font-bold text-navy-900 dark:text-white">አዲስ የኤሌክትሪክ ቆጣሪ ጥያቄና ማስገባት</h3>
+              </div>
+            </div>
+            <svg class="accordion-chevron w-5 h-5 text-slate-500 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="accordion-content">
+            <div class="px-5 sm:px-7 pb-6 pt-2 border-t border-slate-100 dark:border-navy-800 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs sm:text-sm">
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-800/70"><strong class="text-amberx-600 dark:text-amberx-400 block mb-1">ደረጃ 1: ማመልከቻ ማቅረብ</strong>የታደሰ መታወቂያ፣ የባለቤትነት ወይም ህጋዊ የኪራይ ሰነድ እና የውስጥ መስመር ዝርጋታ ማረጋገጫ ይቀርባል።</div>
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-800/70"><strong class="text-amberx-600 dark:text-amberx-400 block mb-1">ደረጃ 2: የመስክ ዳሰሳ</strong>የቴክኒክ ባለሙያ የቅርብ ምሰሶ/ትራንስፎርመር አቅምና የሚያስፈልግ ኬብል ርቀት ይገምታል።</div>
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-800/70"><strong class="text-amberx-600 dark:text-amberx-400 block mb-1">ደረጃ 3: ውልና ክፍያ</strong>በቀረበው የአገልግሎት ግምት መሰረት ውል በመፈረም ክፍያ ይፈጸማል።</div>
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-800/70"><strong class="text-amberx-600 dark:text-amberx-400 block mb-1">ደረጃ 4: ቆጣሪ ተከላ</strong>የመስመር ዝርጋታ ቡድን ኬብልና ቆጣሪ በደህንነት መስፈርት ይተክላል።</div>
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-800/70"><strong class="text-amberx-600 dark:text-amberx-400 block mb-1">ደረጃ 5: ፍተሻና ኃይል መልቀቅ</strong>የመሬት ግንኙነት (Earthing) እና ብሬከር ተፈትሾ ኃይል ይለቀቃል።</div>
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-800/70"><strong class="text-amberx-600 dark:text-amberx-400 block mb-1">ደረጃ 6: ርክክብ</strong>የደንበኛ መለያ ቁጥር/ካርድ ተሰጥቶ አካውንቱ በሲስተም ንቁ ይደረጋል።</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Workflow 2 -->
+        <article class="workflow-card accordion-item bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-navy-800 shadow-sm overflow-hidden" data-category="safety">
+          <button type="button" class="accordion-trigger w-full px-5 sm:px-7 py-5 flex items-center justify-between gap-4 text-left hover:bg-slate-50/70 dark:hover:bg-navy-800/50 transition-colors">
+            <div class="flex items-center gap-4">
+              <div class="w-11 h-11 rounded-xl bg-energy-500 text-navy-950 font-extrabold font-en flex items-center justify-center shrink-0">02</div>
+              <div>
+                <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-energy-500/15 text-energy-600 dark:text-energy-400 mb-1">ጥገናና ደህንነት</span>
+                <h3 class="text-base sm:text-xl font-bold text-navy-900 dark:text-white">የኤሌክትሪክ ብልሽትና ድንገተኛ ጥገና</h3>
+              </div>
+            </div>
+            <svg class="accordion-chevron w-5 h-5 text-slate-500 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="accordion-content">
+            <div class="px-5 sm:px-7 pb-6 pt-2 border-t border-slate-100 dark:border-navy-800 space-y-3 text-sm text-slate-600 dark:text-slate-300">
+              <p><strong>1. ጥቆማ መስጠት፦</strong> የቦታ አድራሻ፣ የቆጣሪ ቁጥርና የችግሩን አይነት በይፋዊ የEEU ጥሪ ማዕከል ወይም ቅርንጫፍ ጽ/ቤት ያሳውቁ።</p>
+              <p><strong>2. ምደባና ቅድሚያ፦</strong> የህይወት/እሳት አደጋ ቅድሚያ ተሰጥቶት ጥቆማው በቲኬት ይመዘገባል።</p>
+              <p><strong>3. ጥገናና ማረጋገጫ፦</strong> የመስክ ቡድን ኃይልን በደህንነት ዘዴ ዘግቶ ብልሽቱን ከጠገነ በኋላ ቮልቴጅን አረጋግጦ ኃይል ይመልሳል።</p>
+              <div class="p-3.5 rounded-xl bg-red-500/10 border border-red-500/25 text-red-700 dark:text-red-300 text-xs sm:text-sm">
+                <strong>ማስጠንቀቂያ፦</strong> የወደቀ የኤሌክትሪክ ሽቦ ወይም የሚጨስ ትራንስፎርመር በፍጹም አይንኩ፤ ህጻናትን ያርቁና ወዲያውኑ ያሳውቁ።
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Workflow 3 -->
+        <article class="workflow-card accordion-item bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-navy-800 shadow-sm overflow-hidden" data-category="billing">
+          <button type="button" class="accordion-trigger w-full px-5 sm:px-7 py-5 flex items-center justify-between gap-4 text-left hover:bg-slate-50/70 dark:hover:bg-navy-800/50 transition-colors">
+            <div class="flex items-center gap-4">
+              <div class="w-11 h-11 rounded-xl bg-cyanx-500 text-white font-extrabold font-en flex items-center justify-center shrink-0">03</div>
+              <div>
+                <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-cyanx-500/15 text-cyanx-600 dark:text-cyanx-400 mb-1">ቆጣሪና ክፍያ</span>
+                <h3 class="text-base sm:text-xl font-bold text-navy-900 dark:text-white">ድህረ-ክፍያ እና ቅድመ-ክፍያ ቆጣሪ ማነጻጸሪያ</h3>
+              </div>
+            </div>
+            <svg class="accordion-chevron w-5 h-5 text-slate-500 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="accordion-content">
+            <div class="px-5 sm:px-7 pb-6 pt-2 border-t border-slate-100 dark:border-navy-800 overflow-x-auto">
+              <table class="w-full text-left text-xs sm:text-sm rounded-xl overflow-hidden border border-slate-200 dark:border-navy-700">
+                <thead class="bg-navy-900 text-white">
+                  <tr>
+                    <th class="p-3.5">መለኪያ</th>
+                    <th class="p-3.5">ድህረ-ክፍያ (<span class="font-en">Postpaid</span>)</th>
+                    <th class="p-3.5">ቅድመ-ክፍያ (<span class="font-en">Prepaid</span>)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 dark:divide-navy-700 bg-white dark:bg-navy-800/50">
+                  <tr>
+                    <td class="p-3.5 font-semibold">የክፍያ ስልት</td>
+                    <td class="p-3.5 text-slate-600 dark:text-slate-300">ከተጠቀሙ በኋላ በወርሃዊ ቢል ይከፈላል</td>
+                    <td class="p-3.5 text-slate-600 dark:text-slate-300">ከመጠቀም በፊት በቶከን ዩኒት ይገዛል</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3.5 font-semibold">የንባብ ዘዴ</td>
+                    <td class="p-3.5 text-slate-600 dark:text-slate-300">ቆጣሪ አንባቢ ባለሙያ በየወሩ ንባብ ይወስዳል</td>
+                    <td class="p-3.5 text-slate-600 dark:text-slate-300">ቀሪው ዩኒት (<span class="font-en">kWh</span>) በራሱ ስክሪን ይታያል</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3.5 font-semibold">የፍጆታ ቁጥጥር</td>
+                    <td class="p-3.5 text-slate-600 dark:text-slate-300">ወርሃዊ ቢልን ከቀደመው ጋር በማነጻጸር</td>
+                    <td class="p-3.5 text-slate-600 dark:text-slate-300">በቀን በቀን ቀሪ ዩኒትን በመከታተል</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <!-- Workflow 4 -->
+        <article class="workflow-card accordion-item bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-navy-800 shadow-sm overflow-hidden" data-category="new billing">
+          <button type="button" class="accordion-trigger w-full px-5 sm:px-7 py-5 flex items-center justify-between gap-4 text-left hover:bg-slate-50/70 dark:hover:bg-navy-800/50 transition-colors">
+            <div class="flex items-center gap-4">
+              <div class="w-11 h-11 rounded-xl bg-amberx-500/20 text-amberx-600 dark:text-amberx-400 font-extrabold font-en flex items-center justify-center shrink-0">04</div>
+              <div>
+                <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amberx-500/15 text-amberx-600 dark:text-amberx-400 mb-1">አዲስ አገልግሎት • ክፍያ</span>
+                <h3 class="text-base sm:text-xl font-bold text-navy-900 dark:text-white">የቆጣሪ ስምና ቦታ ዝውውር</h3>
+              </div>
+            </div>
+            <svg class="accordion-chevron w-5 h-5 text-slate-500 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="accordion-content">
+            <div class="px-5 sm:px-7 pb-6 pt-2 border-t border-slate-100 dark:border-navy-800 grid md:grid-cols-2 gap-4 text-sm text-slate-600 dark:text-slate-300">
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-800/70">
+                <strong class="text-navy-900 dark:text-white block mb-1">የስም ዝውውር</strong>
+                ያልተከፈለ ዕዳ አለመኖሩን በማረጋገጥ፣ የሽያጭ ወይም የውርስ ህጋዊ ሰነድና የሁለቱም ወገኖች የታደሰ መታወቂያ በማቅረብ በቅርንጫፍ ጽ/ቤት ይፈጸማል።
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-800/70">
+                <strong class="text-navy-900 dark:text-white block mb-1">የቦታ ዝውውር</strong>
+                በግንባታ ወይም በደህንነት ምክንያት ቆጣሪውን ለማዘዋወር የጽሑፍ ማመልከቻ ቀርቦ የቴክኒክ ዳሰሳ ከተደረገ በኋላ በባለሙያ ብቻ ይከናወናል።
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Workflow 5 -->
+        <article class="workflow-card accordion-item bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-navy-800 shadow-sm overflow-hidden" data-category="safety">
+          <button type="button" class="accordion-trigger w-full px-5 sm:px-7 py-5 flex items-center justify-between gap-4 text-left hover:bg-slate-50/70 dark:hover:bg-navy-800/50 transition-colors">
+            <div class="flex items-center gap-4">
+              <div class="w-11 h-11 rounded-xl bg-energy-500/20 text-energy-600 dark:text-energy-400 font-extrabold font-en flex items-center justify-center shrink-0">05</div>
+              <div>
+                <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-energy-500/15 text-energy-600 dark:text-energy-400 mb-1">ጥገናና ደህንነት</span>
+                <h3 class="text-base sm:text-xl font-bold text-navy-900 dark:text-white">ቅድመ-ጥገና እና የደህንነት መመሪያዎች</h3>
+              </div>
+            </div>
+            <svg class="accordion-chevron w-5 h-5 text-slate-500 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="accordion-content">
+            <div class="px-5 sm:px-7 pb-6 pt-2 border-t border-slate-100 dark:border-navy-800 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-800/70"><strong class="text-navy-900 dark:text-white block mb-1">የመስመርና ትራንስፎርመር ፍተሻ</strong>ዘይት መጠን፣ ኢንሱሌተርና የግንኙነት ሙቀትን በየጊዜው መከታተል።</div>
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-800/70"><strong class="text-navy-900 dark:text-white block mb-1">የዛፍ ቅርንጫፍ ማጽዳት</strong>በዝናብና ነፋስ ወቅት የመስመር ንክኪና አጭር ዑደት እንዳይከሰት መከላከል።</div>
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-800/70"><strong class="text-navy-900 dark:text-white block mb-1">የደህንነት ትጥቅ (<span class="font-en">PPE</span>)</strong>ጥገና ሁልጊዜ በመከላከያ ጓንት፣ ኮፍያና የደህንነት ጫማ ብቻ መከናወን አለበት።</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Workflow 6 -->
+        <article class="workflow-card accordion-item bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-navy-800 shadow-sm overflow-hidden" data-category="digital billing">
+          <button type="button" class="accordion-trigger w-full px-5 sm:px-7 py-5 flex items-center justify-between gap-4 text-left hover:bg-slate-50/70 dark:hover:bg-navy-800/50 transition-colors">
+            <div class="flex items-center gap-4">
+              <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-navy-800 to-cyanx-600 text-white font-extrabold font-en flex items-center justify-center shrink-0">06</div>
+              <div>
+                <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-cyanx-500/15 text-cyanx-600 dark:text-cyanx-400 mb-1">ዲጂታል አሰራር</span>
+                <h3 class="text-base sm:text-xl font-bold text-navy-900 dark:text-white">ዲጂታል አሰራር እና የክፍያ ዘዴዎች</h3>
+              </div>
+            </div>
+            <svg class="accordion-chevron w-5 h-5 text-slate-500 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="accordion-content">
+            <div class="px-5 sm:px-7 pb-6 pt-2 border-t border-slate-100 dark:border-navy-800 grid sm:grid-cols-3 gap-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-800/70"><strong class="text-navy-900 dark:text-white block mb-1">ዲጂታል ቲኬቲንግ</strong>የደንበኛ ጥቆማዎች በመለያ ቁጥር ተመዝግበው እስከ መጨረሻው ይከታተላሉ።</div>
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-800/70"><strong class="text-navy-900 dark:text-white block mb-1">የሞባይልና ባንክ ክፍያ</strong>በተፈቀዱ የባንክ መተግበሪያዎች ወርሃዊ ቢል መክፈልና ቅድመ-ክፍያ ቶከን መግዛት።</div>
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-800/70"><strong class="text-navy-900 dark:text-white block mb-1">ኤሌክትሮኒክ መዝገቦች</strong>የደንበኛ ውሎችና የቆጣሪ ታሪኮች በተደራጀ ዳታቤዝ ይያዛሉ።</div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p id="workflow-empty" class="hidden text-center text-sm text-slate-500 py-8">ለፍለጋዎ ተዛማጅ የሆነ የሥራ ሂደት አልተገኘም።</p>
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE WORKFLOW READINESS TRACKER -->
+  <section id="tracker" class="py-16 lg:py-24 bg-white dark:bg-navy-900 border-y border-slate-200 dark:border-navy-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-amberx-600 dark:text-amberx-400 bg-amberx-500/10 px-3.5 py-1.5 rounded-full">በይነተገናኝ መከታተያ</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 dark:text-white mt-4">የሂደት ዝግጁነት መከታተያ</h2>
+        <p class="text-slate-600 dark:text-slate-300 mt-2 text-sm sm:text-base">ወደ ቅርንጫፍ ጽ/ቤት ከመሄድዎ በፊት አስፈላጊ ሰነዶችን እዚህ ምልክት ያድርጉ፤ መረጃው በዚህ መሣሪያ ላይ ይቀመጣል።</p>
+      </div>
+
+      <div class="bg-slate-50 dark:bg-navy-800/70 rounded-3xl p-5 sm:p-8 border border-slate-200 dark:border-navy-700 shadow-sm">
+        <div class="flex flex-wrap gap-2 mb-6" id="tracker-tabs">
+          <button type="button" data-tab="newMeter" class="tracker-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-white dark:bg-amberx-500 dark:text-navy-950 transition-all">አዲስ ቆጣሪ</button>
+          <button type="button" data-tab="transfer" class="tracker-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-navy-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-navy-700 transition-all">የስም ዝውውር</button>
+          <button type="button" data-tab="fault" class="tracker-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-navy-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-navy-700 transition-all">የብልሽት ጥቆማ</button>
+        </div>
+
+        <div class="mb-6">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-2">
+            <span id="tracker-status" class="text-navy-900 dark:text-white">ዝግጁነት: 0%</span>
+            <button type="button" id="tracker-reset" class="text-red-600 dark:text-red-400 hover:underline text-xs font-semibold">ሁሉንም አጽዳ</button>
+          </div>
+          <div class="w-full h-3 bg-slate-200 dark:bg-navy-950 rounded-full overflow-hidden">
+            <div id="tracker-bar" class="h-full bg-gradient-to-r from-amberx-500 to-energy-400 rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div id="tracker-list" class="space-y-3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. INTERACTIVE HOUSEHOLD ELECTRICITY CONSUMPTION ESTIMATOR (kWh) -->
+  <section id="calculator" class="py-16 lg:py-24 bg-slate-50 dark:bg-navy-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-cyanx-600 dark:text-cyanx-400 bg-cyanx-500/10 px-3.5 py-1.5 rounded-full font-en">kWh Calculator</span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900 dark:text-white mt-4">የቤት ውስጥ ኤሌክትሪክ ፍጆታ መገመቻ</h2>
+        <p class="text-slate-600 dark:text-slate-300 mt-2 text-sm sm:text-base">የመሣሪያዎችዎን ብዛት፣ ዋት (<span class="font-en">W</span>) እና በቀን የሚጠቀሙባቸውን ሰዓታት በማስተካከል የዕለትና የወር ፍጆታዎን በግምት ይሰሉ።</p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-8 bg-white dark:bg-navy-900 rounded-3xl border border-slate-200 dark:border-navy-800 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-navy-900 text-white">
+                <tr>
+                  <th class="p-3.5">መሣሪያ</th>
+                  <th class="p-3.5 text-center">ብዛት</th>
+                  <th class="p-3.5 text-center">ዋት (W)</th>
+                  <th class="p-3.5 text-center">በቀን ሰዓት</th>
+                  <th class="p-3.5 text-right font-en">kWh/ወር</th>
+                </tr>
+              </thead>
+              <tbody id="appliance-rows" class="divide-y divide-slate-100 dark:divide-navy-800"></tbody>
+            </table>
+          </div>
+          <!-- Add custom appliance -->
+          <div class="p-4 bg-slate-50 dark:bg-navy-800/60 border-t border-slate-200 dark:border-navy-700 flex flex-wrap gap-2 items-center justify-between">
+            <form id="add-appliance-form" class="flex flex-wrap gap-2 items-center flex-1">
+              <input id="custom-name" type="text" placeholder="አዲስ መሣሪያ ስም" class="px-3 py-2 rounded-lg bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-700 text-xs w-36" />
+              <input id="custom-watts" type="number" min="1" placeholder="ዋት (W)" class="px-3 py-2 rounded-lg bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-700 text-xs w-24 font-en" />
+              <button type="submit" class="px-3.5 py-2 rounded-lg bg-energy-500 text-navy-950 font-bold text-xs hover:bg-energy-400 transition-colors">+ ጨምር</button>
+            </form>
+            <button type="button" id="calc-reset" class="text-xs font-bold text-cyanx-600 dark:text-cyanx-400 hover:underline">ወደ ነባሪ መልስ</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 space-y-5">
+          <div class="bg-gradient-to-br from-navy-900 to-navy-800 text-white p-6 rounded-3xl shadow-lg border border-navy-700">
+            <h3 class="text-base font-bold text-amberx-400 mb-4">የፍጆታ ግምት ማጠቃለያ</h3>
+            <div class="grid grid-cols-2 gap-4 mb-5">
+              <div class="p-3.5 rounded-2xl bg-navy-950/60 border border-navy-700">
+                <div class="text-xs text-slate-400">በቀን (በግምት)</div>
+                <div id="daily-kwh" class="text-2xl font-extrabold font-en text-white mt-1">0.00</div>
+                <div class="text-[11px] text-energy-400 font-en">kWh / day</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-navy-950/60 border border-navy-700">
+                <div class="text-xs text-slate-400">በወር (30 ቀን)</div>
+                <div id="monthly-kwh" class="text-2xl font-extrabold font-en text-amberx-400 mt-1">0.00</div>
+                <div class="text-[11px] text-slate-300 font-en">kWh / month</div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-navy-700">
+              <label for="tariff-input" class="block text-xs font-semibold text-slate-300 mb-1.5">ግምታዊ/በተጠቃሚ የሚሞላ የአንድ kWh ዋጋ በብር</label>
+              <input id="tariff-input" type="number" step="0.01" min="0" placeholder="ለምሳሌ ከቢልዎ ላይ ያለውን ያስገቡ" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-navy-600 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-amberx-500 font-en" />
+              <div id="tariff-result" class="mt-2.5 text-sm font-bold text-energy-400 hidden">
+                ግምታዊ ወርሃዊ ክፍያ፦ <span id="monthly-birr" class="font-en">0.00</span> ብር
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-navy-900 p-5 rounded-3xl border border-slate-200 dark:border-navy-800 shadow-sm">
+            <h4 class="text-sm font-bold text-navy-900 dark:text-white mb-3">ከፍተኛ ፍጆታ ያላቸው መሣሪያዎች</h4>
+            <div id="breakdown-bars" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. ABOUT ME — ስለ እኔ (መኮንን ዱበ አዴቦ) -->
+  <section id="about-me" class="py-16 lg:py-24 bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-amberx-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-96 h-96 bg-energy-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="text-center mb-12">
+        <span class="text-xs font-bold uppercase tracking-wider text-amberx-400 bg-amberx-500/15 px-3.5 py-1.5 rounded-full border border-amberx-500/30">የመድረኩ አዘጋጅ</span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white mt-4">ስለ እኔ — መኮንን ዱበ አዴቦ</h2>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Profile Card -->
+        <div class="lg:col-span-5 bg-navy-800/70 backdrop-blur-sm p-7 rounded-3xl border border-navy-700 text-center space-y-5 shadow-xl">
+          <div class="w-28 h-28 mx-auto rounded-3xl bg-gradient-to-br from-navy-900 to-navy-950 border-2 border-amberx-400 shadow-lg shadow-amberx-500/20 flex items-center justify-center">
+            <span class="text-4xl font-extrabold text-amberx-400 tracking-tight">መዱ</span>
+          </div>
+          <div>
+            <h3 class="text-2xl font-extrabold text-white">መኮንን ዱበ አዴቦ</h3>
+            <div class="inline-flex items-center gap-2 mt-2 px-4 py-1 rounded-full bg-energy-500/20 border border-energy-500/40 text-energy-300 text-xs font-bold font-en">
+              <span class="w-2 h-2 rounded-full bg-energy-400"></span>
+              <span>Employee</span>
+            </div>
+          </div>
+
+          <!-- Personal Values Cards -->
+          <div class="grid grid-cols-3 gap-2.5 pt-4 border-t border-navy-700 text-[11px]">
+            <div class="p-3 rounded-xl bg-navy-900/70 border border-navy-700/80">
+              <strong class="block text-amberx-400 mb-0.5">ግልጽ የሥራ ሂደት</strong>
+              <span class="text-slate-400">Clarity</span>
+            </div>
+            <div class="p-3 rounded-xl bg-navy-900/70 border border-navy-700/80">
+              <strong class="block text-energy-400 mb-0.5 font-en">Employee</strong>
+              <span class="text-slate-400">የቡድን ትብብር</span>
+            </div>
+            <div class="p-3 rounded-xl bg-navy-900/70 border border-navy-700/80">
+              <strong class="block text-cyanx-400 mb-0.5">5 ቋንቋዎች</strong>
+              <span class="text-slate-400">ባለብዙ ቋንቋ</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bio & Interactive 5-Language Showcase -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="bg-navy-800/60 backdrop-blur-sm p-6 sm:p-7 rounded-3xl border border-navy-700 space-y-4">
+            <h4 class="text-lg font-bold text-amberx-400">የግል መግለጫ</h4>
+            <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+              እኔ <strong class="text-white">መኮንን ዱበ አዴቦ</strong> (<span class="font-en font-bold text-energy-400">Employee</span>) ነኝ። ይህንን <span class="font-en font-semibold text-amberx-400">mekonen.eeu.Tech</span> መድረክ ያዘጋጀሁት ስለ የኢትዮጵያ ኤሌክትሪክ አገልግሎት (EEU) ቁልፍ የሥራ ሂደቶች፣ ለሰራተኞችና ለማህበረሰቡ ግልጽ፣ ፈጣን እና ተደራሽ የሆነ መመሪያ ለማቅረብ ነው።
+            </p>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              በጠንካራ የባለብዙ ቋንቋ ተግባቦት ችሎታዬ — <strong class="text-white">English (እንግሊዝኛ)</strong>፣ <strong class="text-white">አማርኛ (Amharic)</strong>፣ <strong class="text-white">Afaan Oromo (ኦሮምኛ)</strong>፣ <strong class="text-white">Kambaatissa (ካምባተኛ)</strong> እና <strong class="text-white">Hadiyyisa (ሃዲያኛ)</strong> — የተለያዩ ማህበረሰቦችንና የሥራ ባልደረቦችን በቀላሉ በማገናኘት ውጤታማ አገልግሎት መስጠት ዋና ዓላማዬ ነው።
+            </p>
+          </div>
+
+          <!-- DEDICATED 5 LANGUAGES SHOWCASE GRID -->
+          <div class="bg-gradient-to-br from-navy-800/90 to-navy-900/90 p-6 sm:p-7 rounded-3xl border border-amberx-500/40 shadow-xl">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+              <div>
+                <h4 class="text-lg font-extrabold text-white">የምችላቸው ቋንቋዎች <span class="font-en text-amberx-400 text-sm font-semibold">(Languages)</span></h4>
+                <p class="text-xs text-slate-400 mt-0.5">ማንኛውንም ቋንቋ በመጫን መምረጥና ማድመቅ ይችላሉ</p>
+              </div>
+              <span class="px-3.5 py-1 rounded-full bg-amberx-500 text-navy-950 font-extrabold text-xs">5 ቋንቋዎች</span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="languages-grid">
+              <button type="button" data-lang="English (እንግሊዝኛ) — Latin Script" class="lang-card selected text-left p-4 rounded-2xl bg-navy-950/70 border border-navy-600 hover:border-amberx-400 transition-all">
+                <div class="text-xs font-en font-bold text-amberx-400">01 • EN</div>
+                <div class="text-base font-extrabold text-white font-en mt-1">English</div>
+                <div class="text-xs text-slate-300">እንግሊዝኛ</div>
+              </button>
+
+              <button type="button" data-lang="አማርኛ (Amharic) — Ge'ez / Ethiopic Script" class="lang-card text-left p-4 rounded-2xl bg-navy-950/70 border border-navy-600 hover:border-amberx-400 transition-all">
+                <div class="text-xs font-en font-bold text-energy-400">02 • AM</div>
+                <div class="text-base font-extrabold text-white mt-1">አማርኛ</div>
+                <div class="text-xs text-slate-300 font-en">Amharic</div>
+              </button>
+
+              <button type="button" data-lang="Afaan Oromo (ኦሮምኛ) — Qubee / Latin Script" class="lang-card text-left p-4 rounded-2xl bg-navy-950/70 border border-navy-600 hover:border-amberx-400 transition-all">
+                <div class="text-xs font-en font-bold text-cyanx-400">03 • OM</div>
+                <div class="text-base font-extrabold text-white font-en mt-1">Afaan Oromo</div>
+                <div class="text-xs text-slate-300">ኦሮምኛ</div>
+              </button>
+
+              <button type="button" data-lang="Kambaatissa (ካምባተኛ) — Latin Script" class="lang-card text-left p-4 rounded-2xl bg-navy-950/70 border border-navy-600 hover:border-amberx-400 transition-all">
+                <div class="text-xs font-en font-bold text-amberx-400">04 • KTB</div>
+                <div class="text-base font-extrabold text-white font-en mt-1">Kambaatissa</div>
+                <div class="text-xs text-slate-300">ካምባተኛ</div>
+              </button>
+
+              <button type="button" data-lang="Hadiyyisa (ሃዲያኛ) — Latin Script" class="lang-card text-left p-4 rounded-2xl bg-navy-950/70 border border-navy-600 hover:border-amberx-400 transition-all col-span-2 sm:col-span-1">
+                <div class="text-xs font-en font-bold text-energy-400">05 • HDY</div>
+                <div class="text-base font-extrabold text-white font-en mt-1">Hadiyyisa</div>
+                <div class="text-xs text-slate-300">ሃዲያኛ</div>
+              </button>
+            </div>
+
+            <div id="lang-selected-note" class="mt-4 px-4 py-2.5 rounded-xl bg-navy-950/80 border border-navy-700 text-xs text-amberx-300 font-semibold">
+              የተመረጠ ቋንቋ፦ <span class="text-white">English (እንግሊዝኛ) — Latin Script</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FAQ ACCORDION -->
+  <section id="faq" class="py-16 lg:py-24 bg-slate-50 dark:bg-navy-950">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="text-center mb-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-cyanx-600 dark:text-cyanx-400 bg-cyanx-500/10 px-3.5 py-1.5 rounded-full font-en">FAQ</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 dark:text-white mt-4">ተደጋጋሚ ጥያቄዎች</h2>
+      </div>
+      <div id="faq-list" class="space-y-3"></div>
+    </div>
+  </section>
+
+  <!-- 8. CONTACT / FEEDBACK FORM -->
+  <section id="contact" class="py-16 lg:py-24 bg-white dark:bg-navy-900 border-t border-slate-200 dark:border-navy-800">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-energy-600 dark:text-energy-400 bg-energy-500/10 px-3.5 py-1.5 rounded-full">ግንኙነት</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 dark:text-white mt-4">መልዕክት መላኪያ ቅጽ</h2>
+        <p class="text-slate-600 dark:text-slate-300 mt-2 text-sm sm:text-base">ለ<strong class="text-navy-900 dark:text-white">መኮንን ዱበ አዴቦ — <span class="font-en text-energy-600 dark:text-energy-400">Employee</span></strong> ጥያቄ ወይም አስተያየት ካለዎት በሚመርጡት ቋንቋ እዚህ ያስቀምጡ።</p>
+      </div>
+
+      <form id="contact-form" class="bg-slate-50 dark:bg-navy-800/70 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-navy-700 space-y-5 shadow-sm">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="c-name" class="block text-sm font-bold text-navy-900 dark:text-white mb-1.5">ሙሉ ስም</label>
+            <input id="c-name" type="text" required placeholder="ስምዎን ያስገቡ" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-700 text-sm focus:outline-none focus:ring-2 focus:ring-amberx-500" />
+          </div>
+          <div>
+            <label for="c-contact" class="block text-sm font-bold text-navy-900 dark:text-white mb-1.5">ስልክ ወይም ኢሜይል</label>
+            <input id="c-contact" type="text" required placeholder="ስልክ ቁጥር ወይም ኢሜይል" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-700 text-sm focus:outline-none focus:ring-2 focus:ring-amberx-500" />
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="c-lang" class="block text-sm font-bold text-navy-900 dark:text-white mb-1.5">የሚመርጡት ቋንቋ</label>
+            <select id="c-lang" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-700 text-sm focus:outline-none focus:ring-2 focus:ring-amberx-500">
+              <option value="አማርኛ / Amharic">አማርኛ / Amharic</option>
+              <option value="እንግሊዝኛ / English">እንግሊዝኛ / English</option>
+              <option value="ኦሮምኛ / Afaan Oromo">ኦሮምኛ / Afaan Oromo</option>
+              <option value="ካምባተኛ / Kambaatissa">ካምባተኛ / Kambaatissa</option>
+              <option value="ሃዲያኛ / Hadiyyisa">ሃዲያኛ / Hadiyyisa</option>
+            </select>
+          </div>
+          <div>
+            <label for="c-topic" class="block text-sm font-bold text-navy-900 dark:text-white mb-1.5">ርዕስ</label>
+            <select id="c-topic" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-700 text-sm focus:outline-none focus:ring-2 focus:ring-amberx-500">
+              <option value="የEEU የሥራ ሂደት ጥያቄ">የEEU የሥራ ሂደት ጥያቄ</option>
+              <option value="ስለ ቆጣሪና ፍጆታ">ስለ ቆጣሪና ፍጆታ</option>
+              <option value="ስለ Employee ትብብር">ስለ Employee ትብብር</option>
+              <option value="አስተያየትና ማሻሻያ">አስተያየትና ማሻሻያ</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="c-message" class="block text-sm font-bold text-navy-900 dark:text-white mb-1.5">መልዕክት</label>
+          <textarea id="c-message" rows="4" required placeholder="መልዕክትዎን እዚህ ይጻፉ..." class="w-full px-4 py-3 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-700 text-sm focus:outline-none focus:ring-2 focus:ring-amberx-500"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amberx-500 to-amberx-400 text-navy-950 font-bold text-sm hover:brightness-105 transition-all shadow-md">
+          መልዕክቱን አስቀምጥ
+        </button>
+
+        <div id="form-feedback" class="hidden p-4 rounded-xl bg-energy-500/15 border border-energy-500/30 text-energy-700 dark:text-energy-300 text-sm font-semibold"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 9. COMPREHENSIVE FOOTER -->
+  <footer class="bg-navy-950 text-slate-300 pt-14 pb-10 border-t border-navy-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-navy-800">
+        <div class="lg:col-span-2 space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="eeu-brand-logo-slot w-11 h-11 rounded-xl bg-white border border-navy-700 flex items-center justify-center p-0.5 overflow-hidden shrink-0" data-slot="footer"></div>
+            <div>
+              <span class="font-en font-extrabold text-xl text-white block leading-tight">mekonen.<span class="text-amberx-400">eeu</span>.Tech</span>
+              <span class="text-[11px] text-slate-400">የኢትዮጵያ ኤሌክትሪክ አገልግሎት | <span class="font-en">EEU</span></span>
+            </div>
+          </div>
+          <p class="text-sm text-slate-400 max-w-md leading-relaxed">
+            የEEU የሥራ ሂደቶችን፣ የፍጆታ መገመቻን እና የደህንነት መመሪያዎችን በግልጽ አማርኛ የሚያቀርብ የመረጃ መድረክ። በ<strong class="text-white">መኮንን ዱበ አዴቦ — <span class="font-en text-energy-400">Employee</span></strong> የተዘጋጀ።
+          </p>
+          <button type="button" class="open-logo-modal-btn mt-2 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-navy-900 border border-navy-700 hover:border-amberx-500 text-xs font-semibold text-amberx-400 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+            <span>የEEU አርማ ቀይር / Upload Official Logo</span>
+          </button>
+        </div>
+        <div>
+          <h4 class="font-bold text-white text-sm mb-3">ፈጣን ማውጫ</h4>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li><a href="#home" class="hover:text-amberx-400">መነሻ</a></li>
+            <li><a href="#about-eeu" class="hover:text-amberx-400">ስለ EEU</a></li>
+            <li><a href="#workflows" class="hover:text-amberx-400">የሥራ ሂደቶች</a></li>
+            <li><a href="#calculator" class="hover:text-amberx-400">የፍጆታ መገመቻ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-white text-sm mb-3">ተጨማሪ ክፍሎች</h4>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li><a href="#tracker" class="hover:text-amberx-400">ዝግጁነት መከታተያ</a></li>
+            <li><a href="#about-me" class="hover:text-amberx-400">ስለ እኔ (5 ቋንቋዎች)</a></li>
+            <li><a href="#faq" class="hover:text-amberx-400">ተደጋጋሚ ጥያቄዎች</a></li>
+            <li><a href="#contact" class="hover:text-amberx-400">ግንኙነት</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 text-center sm:text-left">
+        <p>© 2026 መኮንን ዱበ አዴቦ — <span class="font-en text-slate-300 font-semibold">Employee</span>። መብቱ በህግ የተጠበቀ ነው።</p>
+        <p>ማሳሰቢያ፦ ይህ ገጽ ለመረጃና ለመመሪያ የተዘጋጀ እንጂ ይፋዊ የEEU ፖርታል አይደለም።</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- EEU Official Logo Upload / Customize Modal -->
+  <div id="logo-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-navy-950/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="logo-modal-title">
+    <div class="w-full max-w-md rounded-3xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-700 shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-slate-50 dark:bg-navy-800/80 border-b border-slate-200 dark:border-navy-700 flex items-center justify-between">
+        <h3 id="logo-modal-title" class="text-base font-extrabold text-navy-900 dark:text-white">የEEU አርማ ማስተካከያ</h3>
+        <button id="close-logo-modal" type="button" aria-label="ዝጋ" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200 dark:hover:bg-navy-700 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <!-- Live Preview -->
+        <div class="flex flex-col items-center justify-center p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-dashed border-slate-300 dark:border-navy-700">
+          <div class="eeu-brand-logo-slot w-24 h-24 rounded-2xl bg-white border border-slate-200 shadow-md p-1 flex items-center justify-center overflow-hidden"></div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 text-center mt-2.5 leading-relaxed">
+            ይህ ነባሪው ዘመናዊ የ<span class="font-en font-semibold">SVG</span> አርማ ነው። ኦፊሴላዊውን የEEU ምስል ፋይል ከስልክዎ ወይም ከኮምፒውተርዎ መጫን ይችላሉ።
+          </p>
+        </div>
+
+        <!-- Option A: File Upload -->
+        <div>
+          <label for="logo-file-input" class="block text-xs font-bold text-navy-900 dark:text-white mb-1.5">1. ምስል ከመሣሪያዎ ይምረጡ (PNG, JPG, SVG, WebP)</label>
+          <input id="logo-file-input" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp" class="w-full text-xs text-slate-600 dark:text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#008A3B] file:text-white hover:file:bg-[#00A651] cursor-pointer" />
+        </div>
+
+        <!-- Option B: Direct URL -->
+        <form id="logo-url-form" class="space-y-2">
+          <label for="logo-url-input" class="block text-xs font-bold text-navy-900 dark:text-white">2. ወይም ቀጥተኛ የምስል ሊንክ (HTTPS URL) ያስገቡ</label>
+          <div class="flex gap-2">
+            <input id="logo-url-input" type="url" placeholder="https://example.com/eeu-logo.png" class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-navy-700 text-xs focus:outline-none focus:ring-2 focus:ring-amberx-500" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-amberx-500 text-navy-950 font-bold text-xs hover:bg-amberx-400 transition-colors shrink-0">ተጠቀም</button>
+          </div>
+        </form>
+
+        <div id="logo-modal-msg" class="hidden text-xs font-semibold px-3 py-2 rounded-xl"></div>
+
+        <!-- Reset Button -->
+        <div class="pt-3 border-t border-slate-200 dark:border-navy-800 flex items-center justify-between gap-2">
+          <button id="logo-reset-btn" type="button" class="text-xs font-bold text-red-600 dark:text-red-400 hover:underline">ወደ መጀመሪያው SVG አርማ መልስ</button>
+          <button id="logo-done-btn" type="button" class="px-4 py-2 rounded-xl bg-navy-900 dark:bg-white text-white dark:text-navy-950 text-xs font-bold">ተከናውኗል</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================
+      // Dynamic EEU Brand Logo Renderer (Official 27122.png Vector SVG Default + Custom Upload/URL)
+      // =========================================================
+      const LOGO_STORAGE_KEY = 'eeu_custom_logo_v2';
+      function createEeuLogoSvg(uniqueId) {
+        return `
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="w-full h-full" role="img" aria-label="የኢትዮጵያ ኤሌክትሪክ አገልግሎት (EEU) አርማ">
+            <defs>
+              <clipPath id="eeu-clip-${uniqueId}">
+                <circle cx="50" cy="50" r="45"/>
+              </clipPath>
+            </defs>
+            <circle cx="50" cy="50" r="49" fill="#FFFFFF"/>
+            <g clip-path="url(#eeu-clip-${uniqueId})">
+              <!-- Orange upper dome -->
+              <polygon points="0,0 100,0 100,21 0,37.5" fill="#EB891B"/>
+              <!-- Green lower body (leaves crisp slanted white gap below orange) -->
+              <polygon points="0,40.5 100,24 100,100 0,100" fill="#139445"/>
+              <!-- Two parallel slanted white power lines dividing the green area into 3 bands -->
+              <line x1="0" y1="57" x2="100" y2="40.5" stroke="#FFFFFF" stroke-width="2.1"/>
+              <line x1="0" y1="74.5" x2="100" y2="58" stroke="#FFFFFF" stroke-width="2.1"/>
+              <!-- Central vertical white utility pole with rounded top entering orange dome and open at bottom -->
+              <rect x="45.2" y="17.5" width="9.6" height="82" rx="4.8" fill="#FFFFFF"/>
+              <!-- Insulator 1: Top-right band -->
+              <path d="M54.2 44.0 L59.6 44.0 Q62.8 44.0 62.8 41.4" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/>
+              <g transform="translate(62.8, 42.6) scale(0.9)">
+                <path d="M-1.5 -11.2 C-1.5 -12.0 1.5 -12.0 1.5 -11.2 L1.5 -10.0 L2.7 -9.5 C3.1 -9.3 3.0 -8.7 2.4 -8.6 L1.9 -8.5 L3.7 -7.8 C4.2 -7.6 4.1 -6.9 3.4 -6.7 L2.2 -6.5 L4.2 -5.7 C4.7 -5.5 4.6 -4.7 3.8 -4.5 L2.4 -4.3 L4.4 -3.4 C4.9 -3.2 4.8 -2.3 3.9 -2.1 L2.3 -1.8 L2.6 -0.8 L1.8 0 L-1.8 0 L-2.6 -0.8 L-2.3 -1.8 L-3.9 -2.1 C-4.8 -2.3 -4.9 -3.2 -4.4 -3.4 L-2.4 -4.3 L-3.8 -4.5 C-4.6 -4.7 -4.7 -5.5 -4.2 -5.7 L-2.2 -6.5 L-3.4 -6.7 C-4.1 -6.9 -4.2 -7.6 -3.7 -7.8 L-1.9 -8.5 L-2.4 -8.6 C-3.0 -8.7 -3.1 -9.3 -2.7 -9.5 L-1.5 -10.0 Z" fill="#FFFFFF"/>
+              </g>
+              <!-- Insulator 2: Middle-left band -->
+              <path d="M45.8 65.5 L40.4 65.5 Q37.2 65.5 37.2 62.9" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/>
+              <g transform="translate(37.2, 64.1) scale(0.9)">
+                <path d="M-1.5 -11.2 C-1.5 -12.0 1.5 -12.0 1.5 -11.2 L1.5 -10.0 L2.7 -9.5 C3.1 -9.3 3.0 -8.7 2.4 -8.6 L1.9 -8.5 L3.7 -7.8 C4.2 -7.6 4.1 -6.9 3.4 -6.7 L2.2 -6.5 L4.2 -5.7 C4.7 -5.5 4.6 -4.7 3.8 -4.5 L2.4 -4.3 L4.4 -3.4 C4.9 -3.2 4.8 -2.3 3.9 -2.1 L2.3 -1.8 L2.6 -0.8 L1.8 0 L-1.8 0 L-2.6 -0.8 L-2.3 -1.8 L-3.9 -2.1 C-4.8 -2.3 -4.9 -3.2 -4.4 -3.4 L-2.4 -4.3 L-3.8 -4.5 C-4.6 -4.7 -4.7 -5.5 -4.2 -5.7 L-2.2 -6.5 L-3.4 -6.7 C-4.1 -6.9 -4.2 -7.6 -3.7 -7.8 L-1.9 -8.5 L-2.4 -8.6 C-3.0 -8.7 -3.1 -9.3 -2.7 -9.5 L-1.5 -10.0 Z" fill="#FFFFFF"/>
+              </g>
+              <!-- Insulator 3: Bottom-right band -->
+              <path d="M54.2 79.5 L59.6 79.5 Q62.8 79.5 62.8 76.9" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/>
+              <g transform="translate(62.8, 78.1) scale(0.9)">
+                <path d="M-1.5 -11.2 C-1.5 -12.0 1.5 -12.0 1.5 -11.2 L1.5 -10.0 L2.7 -9.5 C3.1 -9.3 3.0 -8.7 2.4 -8.6 L1.9 -8.5 L3.7 -7.8 C4.2 -7.6 4.1 -6.9 3.4 -6.7 L2.2 -6.5 L4.2 -5.7 C4.7 -5.5 4.6 -4.7 3.8 -4.5 L2.4 -4.3 L4.4 -3.4 C4.9 -3.2 4.8 -2.3 3.9 -2.1 L2.3 -1.8 L2.6 -0.8 L1.8 0 L-1.8 0 L-2.6 -0.8 L-2.3 -1.8 L-3.9 -2.1 C-4.8 -2.3 -4.9 -3.2 -4.4 -3.4 L-2.4 -4.3 L-3.8 -4.5 C-4.6 -4.7 -4.7 -5.5 -4.2 -5.7 L-2.2 -6.5 L-3.4 -6.7 C-4.1 -6.9 -4.2 -7.6 -3.7 -7.8 L-1.9 -8.5 L-2.4 -8.6 C-3.0 -8.7 -3.1 -9.3 -2.7 -9.5 L-1.5 -10.0 Z" fill="#FFFFFF"/>
+              </g>
+            </g>
+          </svg>
+        `;
+      }
+
+      function renderAllEEULogos() {
+        let customLogo = null;
+        try {
+          customLogo = localStorage.getItem(LOGO_STORAGE_KEY);
+        } catch (e) {
+          customLogo = null;
+        }
+        document.querySelectorAll('.eeu-brand-logo-slot').forEach((slot, idx) => {
+          if (customLogo) {
+            slot.innerHTML = `<img src="${customLogo}" alt="የኢትዮጵያ ኤሌክትሪክ አገልግሎት አርማ" class="w-full h-full object-contain rounded-lg" />`;
+          } else {
+            const slotId = slot.dataset.slot || `modal-${idx}`;
+            slot.innerHTML = createEeuLogoSvg(slotId);
+          }
+        });
+      }
+      renderAllEEULogos();
+
+      // Logo Modal Controls
+      const logoModal = document.getElementById('logo-modal');
+      const logoFileInput = document.getElementById('logo-file-input');
+      const logoUrlForm = document.getElementById('logo-url-form');
+      const logoUrlInput = document.getElementById('logo-url-input');
+      const logoResetBtn = document.getElementById('logo-reset-btn');
+      const logoModalMsg = document.getElementById('logo-modal-msg');
+
+      function showLogoMsg(text, isError = false) {
+        logoModalMsg.textContent = text;
+        logoModalMsg.className = isError
+          ? 'text-xs font-semibold px-3 py-2 rounded-xl bg-red-500/15 text-red-700 dark:text-red-300'
+          : 'text-xs font-semibold px-3 py-2 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
+      }
+
+      function openLogoModal() {
+        logoModal.classList.remove('hidden');
+        logoModal.classList.add('flex');
+        logoModalMsg.className = 'hidden';
+      }
+      function closeLogoModal() {
+        logoModal.classList.add('hidden');
+        logoModal.classList.remove('flex');
+      }
+
+      document.querySelectorAll('.open-logo-modal-btn').forEach(btn => btn.addEventListener('click', openLogoModal));
+      document.getElementById('close-logo-modal').addEventListener('click', closeLogoModal);
+      document.getElementById('logo-done-btn').addEventListener('click', closeLogoModal);
+      logoModal.addEventListener('click', (e) => { if (e.target === logoModal) closeLogoModal(); });
+
+      logoFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const validTypes = ['image/png', 'image/jpeg', 'image/svg+xml', 'image/webp'];
+        if (!validTypes.includes(file.type)) {
+          showLogoMsg('እባክዎ ትክክለኛ የምስል ፋይል (PNG, JPG, SVG, WebP) ይምረጡ።', true);
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          try {
+            localStorage.setItem(LOGO_STORAGE_KEY, ev.target.result);
+            renderAllEEULogos();
+            showLogoMsg('አዲሱ የEEU አርማ በሁሉም ቦታዎች ተቀምጧል።');
+          } catch (err) {
+            showLogoMsg('ምስሉ በጣም ትልቅ ነው፤ እባክዎ አነስተኛ ፋይል ይሞክሩ።', true);
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+
+      logoUrlForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const url = logoUrlInput.value.trim();
+        if (!url || !/^https?:\/\//i.test(url)) {
+          showLogoMsg('እባክዎ በ https:// የሚጀምር ትክክለኛ ሊንክ ያስገቡ።', true);
+          return;
+        }
+        try {
+          localStorage.setItem(LOGO_STORAGE_KEY, url);
+          renderAllEEULogos();
+          showLogoMsg('አዲሱ የEEU አርማ ሊንክ በተሳካ ሁኔታ ተተግብሯል።');
+          logoUrlInput.value = '';
+        } catch (err) {
+          showLogoMsg('ሊንኩን ማስቀመጥ አልተቻለም።', true);
+        }
+      });
+
+      logoResetBtn.addEventListener('click', () => {
+        try { localStorage.removeItem(LOGO_STORAGE_KEY); } catch (e) {}
+        renderAllEEULogos();
+        logoFileInput.value = '';
+        showLogoMsg('ወደ መጀመሪያው ዘመናዊ SVG አርማ ተመልሷል።');
+      });
+
+      // Dark / Light Mode Toggle
+      const themeToggle = document.getElementById('theme-toggle');
+      const rootEl = document.documentElement;
+      const savedTheme = localStorage.getItem('mekonen_eeu_theme');
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        rootEl.classList.add('dark');
+      }
+      themeToggle.addEventListener('click', () => {
+        rootEl.classList.toggle('dark');
+        localStorage.setItem('mekonen_eeu_theme', rootEl.classList.contains('dark') ? 'dark' : 'light');
+      });
+
+      // Mobile Menu
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // Scroll Progress Bar
+      const progressBar = document.getElementById('scroll-progress');
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        progressBar.style.width = (docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0) + '%';
+      });
+
+      // Scroll Reveal
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+      // Accordions
+      document.addEventListener('click', (e) => {
+        const trigger = e.target.closest('.accordion-trigger');
+        if (!trigger) return;
+        const item = trigger.closest('.accordion-item');
+        if (item) item.classList.toggle('open');
+      });
+
+      // Workflow Search & Filter
+      const workflowSearch = document.getElementById('workflow-search');
+      const workflowCards = Array.from(document.querySelectorAll('.workflow-card'));
+      const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+      const workflowEmpty = document.getElementById('workflow-empty');
+      let currentFilter = 'all';
+
+      function filterWorkflows() {
+        const q = (workflowSearch.value || '').trim().toLowerCase();
+        let count = 0;
+        workflowCards.forEach(card => {
+          const cats = (card.dataset.category || '').split(' ');
+          const matchCat = currentFilter === 'all' || cats.includes(currentFilter);
+          const matchQ = !q || card.textContent.toLowerCase().includes(q);
+          if (matchCat && matchQ) {
+            card.classList.remove('hidden');
+            count++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+        workflowEmpty.classList.toggle('hidden', count > 0);
+      }
+      workflowSearch.addEventListener('input', filterWorkflows);
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.dataset.filter;
+          filterBtns.forEach(b => {
+            b.className = 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-300 hover:bg-amberx-500/20 transition-all';
+          });
+          btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-white dark:bg-amberx-500 dark:text-navy-950 transition-all';
+          filterWorkflows();
+        });
+      });
+
+      // Readiness Tracker
+      const trackerData = {
+        newMeter: [
+          'የታደሰ የቀበሌ ወይም ብሔራዊ መታወቂያ',
+          'የባለቤትነት ማረጋገጫ (ካርታ) ወይም ህጋዊ የኪራይ ውል',
+          'የቤት ውስጥ ሽቦ ዝርጋታ በባለሙያ መጠናቀቁን ማረጋገጥ',
+          'ለንግድ ተቋም ከሆነ የንግድ ፈቃድ እና TIN',
+          'የሚፈለገውን የኃይል አይነት (Single/Three Phase) መወሰን'
+        ],
+        transfer: [
+          'የነባሩ ቆጣሪ መለያ ቁጥርና የመጨረሻ ቢል/ቶከን',
+          'ያልተከፈለ ዕዳ አለመኖሩን ማረጋገጥ',
+          'ህጋዊ የሽያጭ ወይም የውርስ ውል ሰነድ',
+          'የሁለቱም ወገኖች የታደሰ መታወቂያ'
+        ],
+        fault: [
+          'ብልሽቱ የራስ ቤት ብቻ ወይስ የአካባቢ መሆኑን ማረጋገጥ',
+          'የውስጥ ዋና ብሬከር አለመውረዱን ማየት',
+          'የቆጣሪ ቁጥርና ግልጽ አድራሻ መያዝ',
+          'የወደቀ ሽቦ ካለ ከአካባቢው መራቅ'
+        ]
+      };
+      let activeTab = 'newMeter';
+      const TRACK_KEY = 'mekonen_eeu_tracker_v2';
+      let checkedState = JSON.parse(localStorage.getItem(TRACK_KEY) || '{}');
+      const trackerList = document.getElementById('tracker-list');
+      const trackerStatus = document.getElementById('tracker-status');
+      const trackerBar = document.getElementById('tracker-bar');
+
+      function renderTracker() {
+        const items = trackerData[activeTab];
+        const doneArr = checkedState[activeTab] || [];
+        trackerList.innerHTML = items.map((txt, idx) => {
+          const isDone = doneArr.includes(idx);
+          return `
+            <label class="flex items-start gap-3 p-3.5 rounded-xl bg-white dark:bg-navy-900 border ${isDone ? 'border-energy-500/60 bg-energy-500/5' : 'border-slate-200 dark:border-navy-700'} cursor-pointer">
+              <input type="checkbox" data-idx="${idx}" ${isDone ? 'checked' : ''} class="mt-1 w-4 h-4 accent-amber-500 rounded cursor-pointer shrink-0" />
+              <span class="text-sm ${isDone ? 'line-through text-slate-400' : 'text-navy-900 dark:text-slate-100 font-medium'}">${txt}</span>
+            </label>
+          `;
+        }).join('');
+        const pct = Math.round((doneArr.length / items.length) * 100);
+        trackerStatus.textContent = `ዝግጁነት: ${doneArr.length}/${items.length} — ${pct}%`;
+        trackerBar.style.width = pct + '%';
+      }
+      trackerList.addEventListener('change', (e) => {
+        if (e.target.type !== 'checkbox') return;
+        const idx = Number(e.target.dataset.idx);
+        const set = new Set(checkedState[activeTab] || []);
+        e.target.checked ? set.add(idx) : set.delete(idx);
+        checkedState[activeTab] = Array.from(set);
+        localStorage.setItem(TRACK_KEY, JSON.stringify(checkedState));
+        renderTracker();
+      });
+      document.querySelectorAll('.tracker-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTab = btn.dataset.tab;
+          document.querySelectorAll('.tracker-tab').forEach(b => {
+            b.className = 'tracker-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-navy-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-navy-700 transition-all';
+          });
+          btn.className = 'tracker-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-white dark:bg-amberx-500 dark:text-navy-950 transition-all';
+          renderTracker();
+        });
+      });
+      document.getElementById('tracker-reset').addEventListener('click', () => {
+        checkedState[activeTab] = [];
+        localStorage.setItem(TRACK_KEY, JSON.stringify(checkedState));
+        renderTracker();
+      });
+      renderTracker();
+
+      // kWh Calculator
+      const defaultAppliances = [
+        { name: 'አምፖል / LED', qty: 6, watts: 12, hours: 5 },
+        { name: 'ፍሪጅ', qty: 1, watts: 150, hours: 8 },
+        { name: 'ቴሌቪዥን', qty: 1, watts: 90, hours: 4 },
+        { name: 'የኤሌክትሪክ ምጣድ / ምድጃ', qty: 1, watts: 3500, hours: 0.7 },
+        { name: 'ውሃ ማሞቂያ', qty: 1, watts: 1500, hours: 1 },
+        { name: 'ካውያ', qty: 1, watts: 1200, hours: 0.3 },
+        { name: 'ቻርጀሮች', qty: 2, watts: 15, hours: 2 }
+      ];
+      let appliances = JSON.parse(JSON.stringify(defaultAppliances));
+      const rowsEl = document.getElementById('appliance-rows');
+      const dailyKwhEl = document.getElementById('daily-kwh');
+      const monthlyKwhEl = document.getElementById('monthly-kwh');
+      const breakdownEl = document.getElementById('breakdown-bars');
+      const tariffInput = document.getElementById('tariff-input');
+      const tariffResult = document.getElementById('tariff-result');
+      const monthlyBirrEl = document.getElementById('monthly-birr');
+
+      function updateCalc() {
+        let totalDaily = 0;
+        const computed = appliances.map((a, idx) => {
+          const daily = (Math.max(0, a.qty) * Math.max(0, a.watts) * Math.max(0, a.hours)) / 1000;
+          const monthly = daily * 30;
+          totalDaily += daily;
+          const c = document.getElementById(`row-kwh-${idx}`);
+          if (c) c.textContent = monthly.toFixed(1);
+          return { name: a.name, monthly };
+        });
+        const totalMonthly = totalDaily * 30;
+        dailyKwhEl.textContent = totalDaily.toFixed(2);
+        monthlyKwhEl.textContent = totalMonthly.toFixed(2);
+
+        const rate = parseFloat(tariffInput.value);
+        if (!isNaN(rate) && rate > 0) {
+          monthlyBirrEl.textContent = (totalMonthly * rate).toFixed(2);
+          tariffResult.classList.remove('hidden');
+        } else {
+          tariffResult.classList.add('hidden');
+        }
+
+        const top = computed.filter(x => x.monthly > 0).sort((a, b) => b.monthly - a.monthly).slice(0, 5);
+        breakdownEl.innerHTML = top.length ? top.map(item => {
+          const pct = totalMonthly > 0 ? Math.round((item.monthly / totalMonthly) * 100) : 0;
+          return `
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span>${item.name}</span>
+                <span class="font-en text-slate-500 dark:text-slate-400">${item.monthly.toFixed(1)} kWh (${pct}%)</span>
+              </div>
+              <div class="w-full h-2 bg-slate-100 dark:bg-navy-800 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-amberx-500 to-energy-400 rounded-full" style="width:${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('') : '<p class="text-xs text-slate-400">መሣሪያ አልተመረጠም።</p>';
+      }
+
+      function renderAppliances() {
+        rowsEl.innerHTML = appliances.map((a, idx) => `
+          <tr class="hover:bg-slate-50/70 dark:hover:bg-navy-800/40">
+            <td class="p-3 font-semibold text-navy-900 dark:text-white whitespace-nowrap">${a.name}</td>
+            <td class="p-2 text-center"><input type="number" min="0" step="1" data-idx="${idx}" data-field="qty" value="${a.qty}" class="calc-input w-14 text-center py-1 rounded-lg bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-navy-700 font-en" /></td>
+            <td class="p-2 text-center"><input type="number" min="0" step="10" data-idx="${idx}" data-field="watts" value="${a.watts}" class="calc-input w-20 text-center py-1 rounded-lg bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-navy-700 font-en" /></td>
+            <td class="p-2 text-center"><input type="number" min="0" max="24" step="0.1" data-idx="${idx}" data-field="hours" value="${a.hours}" class="calc-input w-16 text-center py-1 rounded-lg bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-navy-700 font-en" /></td>
+            <td id="row-kwh-${idx}" class="p-3 text-right font-bold font-en text-cyanx-600 dark:text-cyanx-400">0.0</td>
+          </tr>
+        `).join('');
+        updateCalc();
+      }
+      rowsEl.addEventListener('input', (e) => {
+        if (!e.target.classList.contains('calc-input')) return;
+        appliances[Number(e.target.dataset.idx)][e.target.dataset.field] = parseFloat(e.target.value) || 0;
+        updateCalc();
+      });
+      tariffInput.addEventListener('input', updateCalc);
+      document.getElementById('add-appliance-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('custom-name').value.trim();
+        const watts = parseFloat(document.getElementById('custom-watts').value);
+        if (!name || isNaN(watts) || watts <= 0) return;
+        appliances.push({ name, qty: 1, watts, hours: 1 });
+        e.target.reset();
+        renderAppliances();
+      });
+      document.getElementById('calc-reset').addEventListener('click', () => {
+        appliances = JSON.parse(JSON.stringify(defaultAppliances));
+        tariffInput.value = '';
+        renderAppliances();
+      });
+      renderAppliances();
+
+      // Interactive 5 Languages Selector
+      const langCards = document.querySelectorAll('.lang-card');
+      const langNote = document.getElementById('lang-selected-note');
+      langCards.forEach(card => {
+        card.addEventListener('click', () => {
+          langCards.forEach(c => c.classList.remove('selected'));
+          card.classList.add('selected');
+          langNote.innerHTML = `የተመረጠ ቋንቋ፦ <span class="text-white">${card.dataset.lang}</span>`;
+        });
+      });
+
+      // FAQ Accordion
+      const faqs = [
+        { q: 'አዲስ የኤሌክትሪክ ቆጣሪ ለማስገባት ምን ሰነዶች ያስፈልጋሉ?', a: 'የታደሰ መታወቂያ፣ የባለቤትነት ወይም ህጋዊ የኪራይ ውል ሰነድ እና የቤት ውስጥ ሽቦ ዝርጋታ መጠናቀቁን ማረጋገጥ ያስፈልጋል። ለንግድ ተቋም የንግድ ፈቃድና TIN ይጨመራል።' },
+        { q: 'ቅድመ-ክፍያ እና ድህረ-ክፍያ ልዩነታቸው ምንድን ነው?', a: 'በድህረ-ክፍያ መጀመሪያ ተጠቅመው በወሩ መጨረሻ በቢል ይከፍላሉ። በቅድመ-ክፍያ ግን አስቀድመው በቶከን ዩኒት ገዝተው ወደ ቆጣሪው በማስገባት ይጠቀማሉ።' },
+        { q: 'ድንገት መብራት ቢጠፋ መጀመሪያ ምን ላድርግ?', a: 'የቤትዎ ዋና ብሬከር አለመውረዱንና ጎረቤት ቤት መብራት መኖሩን ያረጋግጡ። ቅድመ-ክፍያ ከሆነ ቀሪ ዩኒት ይዩ። ችግሩ ከውጭ መስመር ከሆነ ለEEU ቅርንጫፍ ያሳውቁ።' },
+        { q: 'የወደቀ ሽቦ ወይም የሚጨስ ትራንስፎርመር ሳይ ምን ላድርግ?', a: 'በፍጹም አይንኩ እና ሌሎችንም ያርቁ። ወዲያውኑ አድራሻውን በመግለጽ ለአቅራቢያዎ የEEU ቅርንጫፍ ወይም ለድንገተኛ አደጋ ጥሪ ማዕከል ያሳውቁ።' },
+        { q: 'የቆጣሪ ስም ዝውውር እንዴት ይከናወናል?', a: 'ያልተከፈለ ዕዳ አለመኖሩን በማረጋገጥ የሽያጭ/ውርስ ህጋዊ ሰነድ፣ የሁለቱም ወገኖች መታወቂያና የቆጣሪ ቁጥር በማቅረብ በቅርንጫፍ ጽ/ቤት ይፈጸማል።' },
+        { q: 'የዝግጁነት መከታተያው መረጃዬን የት ያስቀምጠዋል?', a: 'ምልክት ያደረጓቸው ነገሮች በራስዎ ስልክ ወይም ኮምፒውተር ብራውዘር (localStorage) ላይ ብቻ ይቀመጣሉ፤ ወደ ሌላ አገልጋይ አይላኩም።' }
+      ];
+      document.getElementById('faq-list').innerHTML = faqs.map(f => `
+        <div class="accordion-item bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-navy-800 overflow-hidden shadow-sm">
+          <button type="button" class="accordion-trigger w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-slate-50 dark:hover:bg-navy-800/50">
+            <span class="font-bold text-sm sm:text-base text-navy-900 dark:text-white">${f.q}</span>
+            <svg class="accordion-chevron w-5 h-5 text-amberx-500 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="accordion-content">
+            <div class="px-5 pb-4 pt-1 text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-navy-800">${f.a}</div>
+          </div>
+        </div>
+      `).join('');
+
+      // Contact Form (local demo save)
+      const contactForm = document.getElementById('contact-form');
+      const formFeedback = document.getElementById('form-feedback');
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('c-name').value.trim();
+        const lang = document.getElementById('c-lang').value;
+        const msg = {
+          name,
+          contact: document.getElementById('c-contact').value.trim(),
+          lang,
+          topic: document.getElementById('c-topic').value,
+          message: document.getElementById('c-message').value.trim(),
+          date: new Date().toLocaleDateString('en-GB')
+        };
+        const saved = JSON.parse(localStorage.getItem('mekonen_eeu_demo_msgs') || '[]');
+        saved.unshift(msg);
+        localStorage.setItem('mekonen_eeu_demo_msgs', JSON.stringify(saved));
+        contactForm.reset();
+        formFeedback.textContent = `እናመሰግናለን ${name}! መልዕክትዎ (${lang}) ለሙከራ በዚህ መሣሪያ ላይ ተቀምጧል።`;
+        formFeedback.classList.remove('hidden');
+      });
+    })();
+  </script>
+</body>
+</html>
